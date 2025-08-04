@@ -1,0 +1,47 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+hwb/
+
+# Streamlit
+.streamlit/
+
+# Environment & secrets
+.env
+*.env
+*.env.*
+token.pickle
+client_secrets.json
+client_secret.com.json
+
+# Output & logs
+output/
+temp/
+logs/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+.DS_Store
+ehthumbs.db
+Desktop.ini
+
+# Misc
+*.bak
+*.swp
+*.tmp
+*.old

@@ -1,0 +1,100 @@
+[server]
+# Streamlit server configuration
+port = 8501
+base_url = "http://localhost:8501"
+run_on_save = true
+headless = true
+enableCORS = false
+enableXsrfProtection = false
+
+[app]
+name = "Music Generation Platform"
+version = "1.0.0"
+debug = true
+theme = "dark"
+page_title = "🎵 Music Generation Platform"
+page_icon = "🎵"
+layout = "wide"
+initial_sidebar_state = "expanded"
+
+[app.performance]
+max_upload_size = 200  # MB
+cache_ttl = 3600  # seconds
+enable_caching = true
+
+[paths]
+# Main output directory structure
+output_dir = "./output"
+temp_dir = "./temp"
+logs_dir = "./logs"
+
+# Each song will create a unique folder under output_dir
+# Structure: ./output/{song_id}/
+#   ├── audio.mp3
+#   ├── lyrics.txt
+#   ├── cover.jpg
+#   └── video.mp4
+
+[paths.song_structure]
+# File naming within each song folder
+audio_filename = "audio"
+lyrics_filename = "lyrics.txt"
+cover_filename = "cover"
+video_filename = "video.mp4"
+metadata_filename = "metadata.json"
+
+[song]
+# Song generation settings
+id_format = "song_{timestamp}_{random}"  # e.g., song_20240802_abc123
+timestamp_format = "%Y%m%d_%H%M%S"
+random_length = 6
+
+# Metadata to save with each song
+save_metadata = true
+metadata_fields = [
+    "title", "genre", "theme", "duration", 
+    "created_at", "generation_settings"
+]
+
+[audio]
+# Audio generation settings
+default_duration = 300  # seconds
+sample_rate = 44100
+formats = ["mp3", "wav"]
+default_format = "mp3"
+quality = "high"
+
+
+
+[audio.spleeter]
+# Spleeter (local) settings
+stems = 2  # 2stems, 4stems, 5stems
+local_path = "./spleeter"
+model = "spleeter:2stems-16kHz"
+
+[lyrics]
+max_length = 500
+temperature = 0.8
+genres = [
+    "pop", "rock", "hip-hop", "country", "jazz", 
+    "electronic", "folk", "r&b", "indie", "classical"
+]
+
+
+[images]
+# Cover art generation
+width = 1024
+height = 1024
+formats = ["jpg", "png"]
+default_format = "jpg"
+quality = 95
+
+
+[video]
+# Music video generation settings
+fps = 24
+duration = 30  # seconds, should match audio duration
+resolution = "1080p"
+format = "mp4"
+quality = "high"
+
